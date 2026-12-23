@@ -1,0 +1,64 @@
+What is MCP? 
+
+Model Context Protocol (MCP) is an open standard that enables AI applications and agents to interact with external systems through a standardized interface. 
+
+It allows AI applications to:
+Access external data and resources.
+Execute operations in external applications.
+Discover available tools and their input requirements.
+Integrate with different systems without implementing a separate interface for each AI application.
+
+Examples of MCP
+
+With the appropriate MCP server, an AI agent can perform operations in external applications based on natural language instructions. 
+
+
+MCP in action: Canva 
+
+Suppose a user connects ChatGPT to Canva through an MCP integration. 
+
+User request:
+“Create a five-slide marketing presentation in Canva using a blue and white theme.” 
+Execution flow:
+ChatGPT interprets the user's requirements.
+It discovers the available tools exposed by Canva's MCP server.
+It selects the appropriate tools and generates the required input parameters.
+The MCP server communicates with Canva to create and modify the presentation.
+The result is returned to ChatGPT.
+The user can then request further modifications, such as:
+Change the background color of the second slide.
+Replace an existing image.
+Update the title and font size.
+Add another slide.
+ChatGPT can invoke the relevant tools again to modify the existing design, provided those editing operations are supported by the integration.
+The key point: ChatGPT goes beyond generating instructions or suggestions. It can perform actual operations within an external application through MCP.
+
+
+MCP in action: Canva 
+
+But how exactly does chatgpt make changes to a user’s existing canva project, such that the user sees the changes on his canva web client UI?
+When user asks ChatGPT to modify an existing Canva presentation.
+The user connects their Canva account to ChatGPT through OAuth.
+ChatGPT discovers the available tools and their input schemas from Canva's MCP server.
+Based on the user's instructions, ChatGPT selects and invokes the appropriate tools on canva’s MCP server
+Canva's MCP server executes the requested operations through Canva's backend service.
+The modifications are saved to the user's Canva design, without requiring the web editor to be open.
+The users client UI just sees the results of the changes as his UI refreshes
+So basically- ChatGPT → Canva MCP Server → Canva Backend ──(Batch & Commit Edits)──→ Database 
+What makes this possible?
+Canva exposes its backend api functionality as MCP tools. This allows compatible AI applications to perform supported operations on its backend, without interacting with the graphical user interface.
+The same principle applies to other applications, although the underlying integration mechanism may differ depending on their architecture.
+
+
+MCP in trakin
+Lets consider the trakin mcp server hosted on AWS Lambda that exposes tools for retrieving data from Salesforce objects.
+The same approach used in the Canva example can be applied to trakin.
+Example: A recruiter asks ChatGPT to find candidates associated with a specific job and update their application status.
+ChatGPT connects to our MCP server hosted on AWS Lambda.
+ChatGPT discovers the available tools and their input schemas.
+Based on the recruiter's instructions, ChatGPT invokes the appropriate tools.
+Our MCP server communicates with Salesforce through its REST APIs to retrieve or modify records.
+Salesforce persists the changes, which become visible in the ATS application's UI when it retrieves the updated data.
+ChatGPT → Trakin mcp Server (AWS Lambda) → Salesforce REST API → Salesforce Data
+
+
